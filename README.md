@@ -11,46 +11,67 @@ kết hợp với yêu cầu để sinh ra truyện hoàn chỉnh trả về cho
 con nhà nghèo, bối cảnh công sở, ~4000 từ. AI match với cốt truyện gần nhất
 trong kho 1000, rồi generate truyện hoàn chỉnh theo thiết lập nhân vật đó.
 
-## Làm rõ yêu cầu (5W1H)
+## Business Analysis (Why / What / How)
 
-### What — Phạm vi tính năng
-- Core flow: form nhập yêu cầu (thể loại, nhân vật, bối cảnh, độ dài) → match
-  với cốt truyện gần nhất trong kho 1000 → generate truyện hoàn chỉnh.
-- Quản lý người dùng: đăng ký / đăng nhập, lưu lịch sử truyện đã tạo.
-- Chỉnh sửa truyện: chat tự do với AI để yêu cầu sửa bất kỳ phần nào của
-  truyện đã gen (không giới hạn theo đoạn/chương cố định).
-- Export truyện ra file `.txt` / Markdown.
-- Rating hai chiều: (1) user đánh giá độ phù hợp của cốt truyện đã match,
-  (2) user đánh giá chất lượng truyện cuối cùng được generate.
+### Why
+- **Problem**: Người đọc muốn truyện đúng gu cá nhân (nhân vật, bối cảnh, độ
+  dài) nhưng khó tìm được truyện có sẵn khớp. Phần mềm tạo ra truyện "may đo"
+  theo yêu cầu, dựa trên nền tảng là những cốt truyện đã được chứng minh hấp
+  dẫn (1000 cốt truyện nổi tiếng nhất thế giới), thay vì bịa hoàn toàn từ đầu.
+- **Goal**: Chứng minh một pipeline AI hoàn chỉnh (retrieval cốt truyện +
+  generation) hoạt động đúng, chất lượng — mục tiêu kỹ thuật là chính (dự án
+  demo/portfolio, chưa cần người dùng thật).
+- **Success metric**: Truyện sinh ra bám đúng yêu cầu user (nhân vật, bối
+  cảnh, thể loại), đúng độ dài (sai số cho phép ±10%), mạch truyện mạch lạc,
+  không lặp/lạc đề — đánh giá thủ công khi demo.
 
-### Why — Mục đích
-Dự án demo/portfolio: không cần người dùng thật, nhưng cần làm chỉn chu về
-mặt kỹ thuật để thể hiện năng lực xây dựng sản phẩm.
+### What
 
-### Who — Đối tượng
-Không giới hạn persona cụ thể (không chỉ ngôn tình). Mục tiêu là demo kỹ
-thuật "nhập yêu cầu → ra truyện", thể loại/văn phong để mở.
+**Who**: Không giới hạn persona/thể loại cụ thể — demo kỹ thuật "nhập yêu
+cầu → ra truyện", thể loại/văn phong để mở.
 
-### When — Thời gian
-Không có deadline cụ thể. Đi theo quy trình: làm rõ yêu cầu → thiết kế →
-spec → kế hoạch triển khai → implement.
+**General requirements** (phần mềm phải làm được gì, chưa nói làm bằng cách
+nào):
+1. **Tạo yêu cầu truyện**: User nhập thể loại, thiết lập nhân vật (vai trò,
+   tính cách, hoàn cảnh...), bối cảnh, độ dài mong muốn.
+2. **Tìm cốt truyện phù hợp**: Hệ thống tìm trong kho 1000 cốt truyện nổi
+   tiếng cốt truyện gần nhất với yêu cầu.
+3. **Sinh truyện hoàn chỉnh**: Dựa trên cốt truyện tìm được + yêu cầu của
+   user, tạo ra truyện hoàn chỉnh, đúng độ dài (±10%), mạch lạc.
+4. **Quản lý tài khoản**: Đăng ký, đăng nhập, mỗi user có lịch sử các truyện
+   đã tạo.
+5. **Chỉnh sửa truyện**: User có thể yêu cầu (bằng ngôn ngữ tự nhiên) sửa
+   bất kỳ phần nào của truyện đã tạo.
+6. **Đánh giá**: User đánh giá độ phù hợp của cốt truyện được chọn, và đánh
+   giá chất lượng truyện cuối cùng.
+7. **Xuất truyện**: Tải truyện về dưới dạng file .txt/.md.
+8. **Nhiều user dùng cùng lúc** không bị chặn/đợi nhau khi hệ thống đang
+   sinh truyện.
 
-### Where — Nền tảng
-Web app, desktop-first (không cần tối ưu mobile). Nơi deploy chưa quan
-trọng ở giai đoạn này (có thể cloud, VPS, hay bare-metal sau), nên thiết kế
-không phụ thuộc nền tảng deploy cụ thể.
+**Scope (Out, giai đoạn này)**: thu thập/biên soạn dữ liệu thật cho 1000
+cốt truyện (dùng mock), billing/phân quyền phức tạp, đa ngôn ngữ UI, mobile
+app riêng, social features (share/comment/follow).
 
-### How — Cách triển khai kỹ thuật
-- Stack: Backend Python + FastAPI, Frontend Vue.js, Database PostgreSQL.
-- AI: dùng LLM API bên ngoài để generate truyện và matching cốt truyện;
-  provider cụ thể (OpenAI/Anthropic/Gemini/khác) **chưa chốt**, sẽ chọn ở
-  bước thiết kế/triển khai.
-- Kho 1000 cốt truyện: **hiện chưa có dữ liệu thật**, giai đoạn này dùng
-  mock data (vài chục cốt truyện mẫu) để tập trung giải quyết bài toán kỹ
-  thuật (matching + generation) trước, mở rộng dữ liệu/kinh doanh sau.
-- Cơ chế matching, auth, và các chi tiết kỹ thuật còn lại sẽ được đề xuất
-  cụ thể ở bước thiết kế (design doc) tiếp theo.
+### How
+
+Chỉ những quyết định đã chốt, phần còn lại để ở bước implementation plan:
+- **Stack**: Backend Python + FastAPI, Frontend Vue.js, Database PostgreSQL.
+- **Auth**: JWT.
+- **Xử lý sinh truyện**: chạy nền (background task) + polling trạng thái
+  job từ frontend, không block request — đáp ứng yêu cầu "nhiều user dùng
+  cùng lúc" (mục 8).
+- **Deploy**: chưa quan trọng ở giai đoạn này (cloud/VPS/bare-metal đều
+  được), thiết kế không phụ thuộc nền tảng deploy cụ thể.
+
+**Để quyết ở bước implementation plan**:
+- Thuật toán matching cốt truyện (embedding similarity / LLM-based /
+  tag-based).
+- Provider LLM cụ thể (OpenAI/Anthropic/Gemini/khác).
+- Chi tiết hạ tầng background job (FastAPI `BackgroundTasks` được chọn ở
+  mức khái niệm; chi tiết triển khai cụ thể hơn khi cần).
+- Data model / schema DB chi tiết.
 
 ## Trạng thái
-Đang ở bước làm rõ yêu cầu (brainstorming). Thiết kế kiến trúc (design
-doc) sẽ được viết ở bước tiếp theo, trước khi lập kế hoạch triển khai.
+Đã thống nhất Why/What (yêu cầu chung) theo khung Business Analysis.
+Bước tiếp theo: viết implementation plan cho các quyết định kỹ thuật còn
+mở ở phần How.
