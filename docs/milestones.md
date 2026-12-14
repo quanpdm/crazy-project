@@ -236,14 +236,12 @@ service (M5); user stories.
 normalized plots, and the review statistics.
 
 **Done when**
-- 1000 plots (proposed) pass the validation script: all fields present, no
-  exact duplicates.
-- Distribution per tradition is within ±5 percentage points of the agreed
-  weights (proposed).
-- A random review of 50 plots (proposed) is accepted by a human in ≥ 90% of
-  cases; rejected ones are fixed and the failure causes fed back into the
-  workflow.
-- Near-duplicate plots < 2% (proposed).
+- All plots pass the validation script: all fields present, no exact
+  duplicates.
+- Distribution per tradition matches the agreed weights.
+- A random sample is reviewed by a human; rejected plots are fixed and the
+  failure causes fed back into the workflow.
+- Near-duplicate plots are removed.
 - Every plot has a recorded source, and the licensing check is documented.
 - The labeled query set covers every tradition.
 

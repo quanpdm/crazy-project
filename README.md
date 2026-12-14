@@ -29,7 +29,7 @@ A web app that lets users cook their own serial story. The user gives three simp
 
 ### Core capabilities
 
-1. **Hidden Multicultural Plot Engine** — a bank of 1000 famous plots from world literature, weighted by the influence of the major literary traditions. Each plot is normalized into a reusable template: act structure, main conflict, climax beats, plot-twist types. Users never browse it; it works behind the scenes. **Curating this dataset is a core piece of work, not a side task**: the quality, variety and correct normalization of the 1000 plots set the ceiling for every story.
+1. **Hidden Multicultural Plot Engine** — a bank of 1000 famous plots from world literature, weighted by the influence of the major literary traditions. Each plot is run through the same process and stored as two parts: **tags** (tone, setting type, ending type, character archetypes, region) so the system can find the right plot for a request, and **structure** (act structure, main conflict, climax beats, plot-twist types) as the blueprint the LLM writes from. Users never browse it; it works behind the scenes.
 2. **Guided Story Builder**
    - *Input*: the user picks or types three simple things — **Setting**, **Characters**, **Vibe** (tone, serious↔comedic, HE/SE ending, optional cultural region).
    - *Plot matching*: the AI matches the input against the plot bank and silently picks the best-fitting templates.
@@ -49,12 +49,12 @@ A web app that lets users cook their own serial story. The user gives three simp
 - Continue story on demand.
 - Mid-story modification (one-line direction; natural-language revision of generated content).
 - Reading tool (reader UI, progress, bookshelf).
-- Plot dataset curation: select, normalize, quality-check, de-duplicate, tag and version the 1000 plots, with their sources recorded.
 - Sample story / plot data-set management (add / delete sample stories and plots).
 - Account management: register, log in; each user has their own library.
 - Rating: how well the matched plot fit, and the quality of each chapter.
 - Export a story as .txt/.md.
 - Multiple concurrent users are not blocked while the system is generating.
+- Plot dataset curation: build the 1000-plot bank itself, since every story is only as good as these plots. Run every source story through the same process to create a searchable catalog the LLM uses to choose the right plot and write from it: select famous, proven plots with agreed weights per literary tradition; classify and tag each one, using tags drawn from how users describe requests; write its structure in our own words; review, de-duplicate and version them; record the source of every plot.
 
 ### Technical scope
 - **Web app**: frontend, backend, database, storage.
@@ -67,7 +67,7 @@ A web app that lets users cook their own serial story. The user gives three simp
 
 Order: **PoC → Test & workflow standards → Design → Infra/CI/environments → plot dataset curation → features one by one → hardening.** 
 
-Prove the risky AI parts cheaply first, agree how things are tested and how work flows, design from evidence, build the delivery pipeline once, then every feature ships through that pipeline.
+Prove the risky AI parts cheaply first, agree how things are tested and how work flows, design from evidence, build the delivery pipeline once, then every feature ships through that pipeline. The plot dataset is curated before the features that depend on it.
 
 Full detail per milestone (why now, build, not in scope, demo, done-when
 checks, requirement coverage) is in [docs/milestones.md](docs/milestones.md).
@@ -82,7 +82,7 @@ Numeric targets are proposed defaults, confirmed or corrected by the PoC.
 | M1 | **Test design & workflow rules** | Agree how business behavior and infrastructure are tested and how a change goes idea → prod | Standard approved: every feature has acceptance criteria + test layers; every environment has a promotion gate; every rule has an enforcement point |
 | M2 | **Design** | Turn PoC evidence into the design later milestones follow | Design doc with no open questions; final targets and cost budget; tickets for M5–M10; design approved |
 | M3 | **Infra, CI, environments** | A delivery pipeline all features use, proven by a walking skeleton | Merge to `main` auto-deploys to staging with rollback on a failed release; one command runs the stack locally from a clean clone; CI fails on broken test/lint; no secrets in repo/logs |
-| M4 | **Plot dataset curation** | Build the 1000-plot dataset in the normalized template format, with known quality and tradition mix (runs alongside M3) | 1000 plots pass validation; each tradition within ±5 points of target weight; 50-plot human review ≥ 90% accepted; near-duplicates < 2%; sources and licensing recorded |
+| M4 | **Plot dataset curation** | Build the 1000-plot dataset in the normalized template format, with known quality and tradition mix | All plots complete and validated; tradition mix matches the agreed weights; human spot-check passed; duplicates removed; sources and licensing recorded |
 | M5 | **Plot bank** (feature 1) | The curated dataset loaded into the system, searchable by description, with add/delete management | Labeled-query eval on the full bank, top-5 hit ≥ 80%; adding/deleting a plot changes results without redeploy |
 | M6 | **Guided Story Builder** (feature 2) | Setting/Characters/Vibe → 2–3 spoiler-free pitches → confirmed story; accounts | Pitches distinct and spoiler-free in ≥ 90% of 20 inputs; two simultaneous users both served; unauthenticated access rejected |
 | M7 | **Reader & chapter generation** (feature 3) | Read a story and generate the next chapter on demand | Length within ±10% in ≥ 90% of runs; no hung/stuck generations; progress and bookshelf survive reload; cost within budget |
