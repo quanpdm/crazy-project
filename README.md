@@ -78,7 +78,7 @@ Numeric targets are proposed defaults, confirmed or corrected by the PoC.
 
 | # | Milestone | Goal | Exit criteria (summary) |
 |---|-----------|------|-------------------------|
-| M0 | **PoC** | Prove with throwaway scripts that plot matching, pitches and 10 consistent chapters work well enough, and pick the winning options | PoC report; top-5 match ≥ 80%; ≥ 80% of continuity traps avoided; cost/time per chapter known; go / adjust / stop call |
+| M0 | **PoC** | Prove with throwaway scripts that a simple plot dataset can be built from input stories, and that plot matching and 10 consistent chapters work well enough | PoC report; sample stories turned into plot entries that pass human review; top-5 match ≥ 80%; ≥ 80% of continuity traps avoided; cost/time per chapter known; go / adjust / stop call |
 | M1 | **Test design & workflow rules** | Agree how business behavior and infrastructure are tested and how a change goes idea → prod | Standard approved: every feature has acceptance criteria + test layers; every environment has a promotion gate; every rule has an enforcement point |
 | M2 | **Design** | Turn PoC evidence into the design later milestones follow | Design doc with no open questions; final targets and cost budget; tickets for M5–M10; design approved |
 | M3 | **Infra, CI, environments** | A delivery pipeline all features use, proven by a walking skeleton | Merge to `main` auto-deploys to staging with rollback on a failed release; one command runs the stack locally from a clean clone; CI fails on broken test/lint; no secrets in repo/logs |

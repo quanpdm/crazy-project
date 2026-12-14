@@ -22,7 +22,7 @@ locks them. Test layers, gates and workflow rules are written in M1 (`docs/stand
 
 | # | Milestone | Phase | You can demo | Depends on |
 |---|-----------|-------|--------------|------------|
-| M0 | PoC | Prove | Scripts: input → matched plots → pitches → 10 consistent chapters | — |
+| M0 | PoC | Prove | Scripts: input stories → plot entries; request → matched plots; 10 consistent chapters | — |
 | M1 | Test design & workflow rules | Standards | Reviewed `docs/standards.md` | M0 |
 | M2 | Design | Design | Reviewed design doc, decisions locked with PoC evidence | M1 |
 | M3 | Infra, CI, environments | Foundation | `main` auto-deploys a health page to staging | M2 |
@@ -38,19 +38,21 @@ locks them. Test layers, gates and workflow rules are written in M1 (`docs/stand
 
 ## M0 — PoC
 **Goal:** find out, with throwaway code, whether the core AI idea works well
-enough to be worth building, and which options win.
+enough to be worth building.
 
-**Why now:** every later milestone assumes plot matching, pitching and
-multi-chapter consistency work at a tolerable cost. If they don't, the cheapest
+**Why now:** every later milestone assumes the plot dataset can be built,
+plot matching works and multi-chapter consistency holds at a tolerable cost. If they don't, the cheapest
 moment to learn that is before any infrastructure exists. This is also where
 the ADLC practices from the Why section are first applied for real.
 
 **Build** (scripts/notebooks only: no web app, no DB server, no auth, no UI)
-- Mini plot bank: ~15–20 plots across regions, normalized into the template
-  format (acts, main conflict, climax beats, twist types).
+- **Plot build PoC**: take ~15–20 input stories across regions and run them
+  through the curation process (classify, tag, write the structure in our own
+  words: acts, main conflict, climax beats, twist types). This proves the
+  dataset can be created from input stories and shows what the template and
+  tags need to look like; the result is also the mini plot bank used below.
 - Matching experiment: compare 2–3 matching approaches on ~20 hand-labeled
   queries.
-- Pitch experiment: input → 3 spoiler-free pitches.
 - Chapter experiment: generate 10 chapters in a row with a minimal Bible
   (characters, status, items, summary); try 2–3 ways of producing a chapter
   (e.g. single pass vs. plan → write → check → revise).
@@ -62,12 +64,16 @@ the ADLC practices from the Why section are first applied for real.
 **Not in this milestone:** production-quality code, tests, error handling,
 anything in a web browser.
 
-**Demo:** run one script, type "office romance, rich CEO, poor heroine, light
-comedy, HE", read the pitches, pick one, read 10 chapters.
+**Demo:** run the plot build on a few input stories and show the resulting plot
+entries; then type "office romance, rich CEO, poor heroine, light comedy, HE",
+see the matched plots, and read 10 chapters.
 
 **Done when**
 - Findings report (`docs/poc-report.md`) with a table of options tried and
   measured results.
+- Plot build: the input stories become plot entries that a human accepts as
+  correct and usable, and the report says what the template/tags and the
+  process need to change before scaling to 1000.
 - Matching approach reaches the top-5 target (≥ 80% proposed) on the labeled
   queries, or the report says what to change.
 - 10-chapter run: the Bible approach avoids most scripted continuity traps
@@ -431,11 +437,11 @@ tools and evals.
 |-------------|-----------|
 | Validate the AI idea before building | M0 |
 | Test strategy, acceptance criteria, workflow rules | M1 |
-| 1000-plot bank, curated and normalized into templates | M0 (mini), M4 (curation), M5 (in the system), M10 (fixes) |
+| 1000-plot bank, curated and normalized into templates | M0 (build PoC), M4 (curation), M5 (in the system), M10 (fixes) |
 | Sample data-set management (add/delete) | M5 |
 | Story prompt input / parameters | M6 |
 | Story plot matching | M0 (experiment), M5 (engine), M6 (used) |
-| Pitch / recommendation before generating | M0 (experiment), M6 |
+| Pitch / recommendation before generating | M6 |
 | Account management | M6 |
 | Reading tool, progress, bookshelf | M7 |
 | Continue story on demand | M7 |
