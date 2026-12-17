@@ -5,38 +5,38 @@ plot dataset curation → features one by one → hardening.
 
 **Why this order.** The riskiest question is not "can we build a web app" but
 "does AI-generated serial fiction stay good and consistent over many chapters,
-at an acceptable cost?". So we prove that first with cheap throwaway code (M0).
+at an acceptable cost?". So we prove that first with cheap throwaway code (M1).
 Before designing anything we agree how things will be tested and how work flows
-(M1), so the design (M2) and every later ticket follow one standard. The
-delivery pipeline (M3) is built once, on a walking skeleton, so every feature
+(M2), so the design (M3) and every later ticket follow one standard. The
+delivery pipeline (M4) is built once, on a walking skeleton, so every feature
 afterwards ships through the same CI/CD, environments and monitoring. The
-1000-plot dataset (M4) is curated in parallel with the pipeline work, because
+1000-plot dataset (M5) is curated in parallel with the pipeline work, because
 every AI feature is only as good as its data. Features
-(M5–M9) are then built one at a time, each as a demoable slice, and the project
-closes with hardening on real run data (M10).
+(M6–M10) are then built one at a time, each as a demoable slice, and the project
+closes with hardening on real run data (M11).
 
 Each milestone lists: **Goal**, **Why now**, **Build**, **Not in this
 milestone** (to prevent scope creep), **Demo**, and **Done when** (pass/fail
-checks). Numeric targets are proposed defaults; the PoC calibrates them and M2
-locks them. Test layers, gates and workflow rules are written in M1 (`docs/standards.md`).
+checks). Numeric targets are proposed defaults; the PoC calibrates them and M3
+locks them. Test layers, gates and workflow rules are written in M2 (`docs/standards.md`).
 
 | # | Milestone | Phase | You can demo | Depends on |
 |---|-----------|-------|--------------|------------|
-| M0 | PoC | Prove | Scripts: input stories → plot entries; request → matched plots; 10 consistent chapters | — |
-| M1 | Test design & workflow rules | Standards | Reviewed `docs/standards.md` | M0 |
-| M2 | Design | Design | Reviewed design doc, decisions locked with PoC evidence | M1 |
-| M3 | Infra, CI, environments | Foundation | `main` auto-deploys a health page to staging | M2 |
-| M4 | Plot dataset curation | Data | Curated 1000-plot dataset + quality report | M2 (can run alongside M3) |
-| M5 | Plot bank | Feature 1 | Admin adds/deletes plots; matching page shows results | M3, M4 |
-| M6 | Guided Story Builder | Feature 2 | Log in → Setting/Characters/Vibe → pick a pitch | M5 |
-| M7 | Reader & chapter generation | Feature 3 | Read ch.1, tap "next", resume later | M6 |
-| M8 | Story Bible & Continuity Guard | Feature 4 | 10+ chapter story without contradictions | M7 |
-| M9 | Steering, rating, export | Feature 5 | One-line steering, chapter revision, download | M8 |
-| M10 | Hardening & iteration | Operate | Final demo + eval report | M9 |
+| M1 | PoC | Prove | Scripts: input stories → plot entries; request → matched plots; 10 consistent chapters | — |
+| M2 | Test design & workflow rules | Standards | Reviewed `docs/standards.md` | M1 |
+| M3 | Design | Design | Reviewed design doc, decisions locked with PoC evidence | M2 |
+| M4 | Infra, CI, environments | Foundation | `main` auto-deploys a health page to staging | M3 |
+| M5 | Plot dataset curation | Data | Curated 1000-plot dataset + quality report | M3 (can run alongside M4) |
+| M6 | Plot bank | Feature 1 | Admin adds/deletes plots; matching page shows results | M4, M5 |
+| M7 | Guided Story Builder | Feature 2 | Log in → Setting/Characters/Vibe → pick a pitch | M6 |
+| M8 | Reader & chapter generation | Feature 3 | Read ch.1, tap "next", resume later | M7 |
+| M9 | Story Bible & Continuity Guard | Feature 4 | 10+ chapter story without contradictions | M8 |
+| M10 | Steering, rating, export | Feature 5 | One-line steering, chapter revision, download | M9 |
+| M11 | Hardening & iteration | Operate | Final demo + eval report | M10 |
 
 ---
 
-## M0 — PoC
+## M1 — PoC
 **Goal:** find out, with throwaway code, whether the core AI idea works well
 enough to be worth building.
 
@@ -84,7 +84,7 @@ see the matched plots, and read 10 chapters.
 
 ---
 
-## M1 — Test design & workflow rules
+## M2 — Test design & workflow rules
 **Goal:** agree, before designing, how business behavior and infrastructure are
 tested and how a change moves from idea to production.
 
@@ -106,10 +106,10 @@ guesses.
   request → CI gates → staging → prod flow, promotion gates per environment,
   review rules, versioning of prompts/evals/migrations, who approves what.
 - Templates: ticket, PR checklist, eval case, ADR.
-- Calibrate the thresholds with the numbers measured in M0.
+- Calibrate the thresholds with the numbers measured in M1.
 
 **Not in this milestone:** implementing pipelines, writing real tests, or
-architecture decisions (those are M2/M3).
+architecture decisions (those are M3/M4).
 
 **Demo:** walk one imaginary feature (e.g. "next chapter") through the
 workflow on paper: ticket, acceptance criteria, tests per layer, gates, release.
@@ -123,7 +123,7 @@ workflow on paper: ticket, acceptance criteria, tests per layer, gates, release.
 
 ---
 
-## M2 — Design
+## M3 — Design
 **Goal:** turn PoC evidence into a design that the build milestones follow.
 
 **Why now:** with evidence in hand and the standard agreed, design decisions
@@ -136,11 +136,11 @@ acceptance criteria.
   stack, AI provider, plot-matching approach, how the Story Bible is stored
   and fed into each chapter, how long generations run without blocking
   users, accounts/security, data model, interfaces, repo layout), each
-  decision backed by PoC evidence and following the standard from M1.
-- Fix the plot template format (fields and tags) that M4 will fill in.
+  decision backed by PoC evidence and following the standard from M2.
+- Fix the plot template format (fields and tags) that M5 will fill in.
 - Set final numeric targets and a cost-per-chapter budget.
 - Decide the open questions (model tiers, admin role, auto-mode behavior).
-- Architecture diagram and an environment plan (see M3).
+- Architecture diagram and an environment plan (see M4).
 - Split features into tickets with acceptance criteria copied from the "Done
   when" lists in this section.
 
@@ -151,12 +151,12 @@ only, not the starting point).
 
 **Done when**
 - No open question left in `docs/design.md`.
-- Each of M4–M10 has its tickets and targets.
+- Each of M5–M11 has its tickets and targets.
 - You approve the design.
 
 ---
 
-## M3 — Infra, CI, environments
+## M4 — Infra, CI, environments
 **Goal:** a delivery pipeline that every later feature uses, proven with a
 walking skeleton.
 
@@ -181,7 +181,7 @@ ticket, and the standard's gates are enforced by tooling rather than memory.
 - **Agentic dev setup**: agent instructions file, reusable skills (e.g. "add
   an endpoint", "add an eval case"), PR template with eval checklist, eval
   runner (real AI on demand, fake in CI).
-- Implement the infrastructure tests and promotion gates defined in M1 (CI
+- Implement the infrastructure tests and promotion gates defined in M2 (CI
   jobs, deploy smoke test, rollback drill, branch protection, PR template).
 
 **Not in this milestone:** any product feature beyond a health/version page and
@@ -200,7 +200,7 @@ shows the request and one fake-AI generation.
 
 ---
 
-## M4 — Plot dataset curation (Data)
+## M5 — Plot dataset curation (Data)
 **Goal:** build the 1000-plot dataset the whole product stands on, in the
 normalized template format, with a known quality and a known mix of literary
 traditions.
@@ -208,8 +208,8 @@ traditions.
 **Why now:** "tailor-made on proven plots" only holds if the plots are good,
 varied and correctly normalized. Matching, pitches and chapters can never be
 better than this data, and curating 1000 plots is long work that does not
-depend on the app, so it starts as soon as the template format is fixed (M2)
-and runs alongside M3. It is a milestone of its own because it is easy to
+depend on the app, so it starts as soon as the template format is fixed (M3)
+and runs alongside M4. It is a milestone of its own because it is easy to
 underestimate and hard to fix late.
 
 **Build**
@@ -219,7 +219,7 @@ underestimate and hard to fix late.
   ...), reviewed and agreed up front.
 - **Plot list**: the 1000 chosen plots with title, tradition/region, era and
   source.
-- **Normalization**: each plot written in the template format fixed in M2 (act
+- **Normalization**: each plot written in the template format fixed in M3 (act
   structure, main conflict, climax beats, plot-twist types, plus tags such as
   tone, setting types, ending type, character archetypes). Plots are
   summarized in our own words, never copied text.
@@ -231,12 +231,12 @@ underestimate and hard to fix late.
 - **Validation script**: checks completeness of every field, duplicates, and
   the distribution against the target weights.
 - **Dataset versioning**: the dataset is versioned in the repo, with a change
-  log; it is the single source that M5 imports.
-- **Matching test queries**: extend the labeled query set from M0 so it covers
+  log; it is the single source that M6 imports.
+- **Matching test queries**: extend the labeled query set from M1 so it covers
   all traditions and the full-size bank.
 
 **Not in this milestone:** the app, database, admin page, or any matching
-service (M5); user stories.
+service (M6); user stories.
 
 **Demo:** a dataset report: counts per tradition vs. target, a random sample of
 normalized plots, and the review statistics.
@@ -253,36 +253,36 @@ normalized plots, and the review statistics.
 
 ---
 
-## M5 — Plot bank (Feature 1)
+## M6 — Plot bank (Feature 1)
 **Goal:** plot templates live in the system and can be found by description.
 
-**Why now:** matching is the foundation of the pitch (M6) and the chapters
-(M7); it has no dependency on users or generation, so it is the safest first
+**Why now:** matching is the foundation of the pitch (M7) and the chapters
+(M8); it has no dependency on users or generation, so it is the safest first
 feature to push through the new pipeline.
 
 **Build**
 - Plot storage, template schema, tags, region, and whatever matching needs
   (per the design).
-- Import the curated dataset from M4 (versioned; re-importable when the
+- Import the curated dataset from M5 (versioned; re-importable when the
   dataset changes).
 - Data-set management: add / edit / delete sample plots and sample stories via
   API and a basic admin page.
-- Matching service using the approach chosen in M2.
+- Matching service using the approach chosen in M3.
 
 **Not in this milestone:** user accounts, story generation, curating new
-plots in bulk (M4).
+plots in bulk (M5).
 
 **Demo:** on staging, add a plot in the admin page, then see it in the top
 results for a matching query; delete it and see it disappear.
 
 **Done when**
-- The M4 labeled query set runs as an automated eval against the full bank;
+- The M5 labeled query set runs as an automated eval against the full bank;
   top-5 hit rate meets the target (≥ 80% proposed).
 - Adding/deleting a plot changes matching results without redeploying.
 
 ---
 
-## M6 — Guided Story Builder (Feature 2)
+## M7 — Guided Story Builder (Feature 2)
 **Goal:** a user goes from three simple inputs (Setting, Characters, Vibe) to a
 confirmed pitch.
 
@@ -312,7 +312,7 @@ see it in "My stories".
 
 ---
 
-## M7 — Reader & chapter generation (Feature 3)
+## M8 — Reader & chapter generation (Feature 3)
 **Goal:** read a story and keep generating chapters on demand.
 
 **Why now:** this is the core value of the product (no dropped stories). It
@@ -339,16 +339,16 @@ resume at the right place.
 - Never exceeds the retry limit; a failure shows an error with retry, not a
   hang; a restart does not leave jobs stuck.
 - Progress and bookshelf survive reload and re-login.
-- Cost per chapter is within the budget set in M2.
+- Cost per chapter is within the budget set in M3.
 
 ---
 
-## M8 — Story Bible & Continuity Guard (Feature 4)
+## M9 — Story Bible & Continuity Guard (Feature 4)
 **Goal:** long stories stay consistent.
 
 **Why now:** without it, quality degrades as stories grow, which breaks the
 success metric. It is built on the working chapter loop so its effect can be
-measured against the M7 baseline.
+measured against the M8 baseline.
 
 **Build**
 - Bible content (characters, relationships, alive/dead, items, world rules,
@@ -372,11 +372,11 @@ never returns, and an item lost in ch.5 is not used in ch.8.
 
 ---
 
-## M9 — Steering, rating, export (Feature 5)
+## M10 — Steering, rating, export (Feature 5)
 **Goal:** the user can guide the story, correct it, and take it away.
 
-**Why now:** steering and revision need the Bible (M8) to stay consistent, and
-ratings feed the iteration work in M10.
+**Why now:** steering and revision need the Bible (M9) to stay consistent, and
+ratings feed the iteration work in M11.
 
 **Build**
 - Optional one-line direction for the next chapter; or full-auto mode.
@@ -392,13 +392,13 @@ honored; revise a chapter; download the whole story.
 
 **Done when**
 - Direction appears in the chapter in ≥ 80% of 20 runs, with no regression on
-  the M8 continuity eval.
+  the M9 continuity eval.
 - A revision updates the Bible and later chapters respect it.
 - Exported file contains all chapters in order.
 
 ---
 
-## M10 — Hardening & iteration
+## M11 — Hardening & iteration
 **Goal:** use real run data to improve quality, then release to prod and wrap
 up.
 
@@ -416,18 +416,18 @@ tools and evals.
 **Demo:** the full flow on the prod URL, plus a before/after eval report.
 
 **Done when**
-- All "Done when" targets from M5–M9 are met on staging.
+- All "Done when" targets from M6–M10 are met on staging.
 - 10 concurrent users generating chapters: none blocked, error rate < 5%
   (proposed).
 - Dataset version in use and its region distribution documented.
 
 ---
 
-## Rules for every feature milestone (M5–M9)
-- Follow `docs/standards.md` (from M1): ticket template, acceptance
+## Rules for every feature milestone (M6–M10)
+- Follow `docs/standards.md` (from M2): ticket template, acceptance
   criteria, test layers, PR checklist and promotion gates.
 - Work in small tickets, one pull request each; CI must be green.
-- Each ticket ships through the M3 pipeline and is verified on staging.
+- Each ticket ships through the M4 pipeline and is verified on staging.
 - Every AI behavior has an eval case before it is called done.
 - Update the design/ADR note if reality differs from the design.
 
@@ -435,19 +435,19 @@ tools and evals.
 
 | Requirement | Milestone |
 |-------------|-----------|
-| Validate the AI idea before building | M0 |
-| Test strategy, acceptance criteria, workflow rules | M1 |
-| 1000-plot bank, curated and normalized into templates | M0 (build PoC), M4 (curation), M5 (in the system), M10 (fixes) |
-| Sample data-set management (add/delete) | M5 |
-| Story prompt input / parameters | M6 |
-| Story plot matching | M0 (experiment), M5 (engine), M6 (used) |
-| Pitch / recommendation before generating | M6 |
-| Account management | M6 |
-| Reading tool, progress, bookshelf | M7 |
-| Continue story on demand | M7 |
-| Concurrent users not blocked | M6–M7 (basic), M10 (load test) |
-| Story Bible & Continuity Guard | M0 (experiment), M8 |
-| Mid-story modification / one-line direction | M9 |
-| Rating, export | M9 |
-| Infra: server/AWS, Docker image, monitoring, environments, CI/CD | M3 (baseline), M10 (prod) |
-| Development: agentic tooling, skills, test sets | M3 (setup), M5–M9 (evals), M10 |
+| Validate the AI idea before building | M1 |
+| Test strategy, acceptance criteria, workflow rules | M2 |
+| 1000-plot bank, curated and normalized into templates | M1 (build PoC), M5 (curation), M6 (in the system), M11 (fixes) |
+| Sample data-set management (add/delete) | M6 |
+| Story prompt input / parameters | M7 |
+| Story plot matching | M1 (experiment), M6 (engine), M7 (used) |
+| Pitch / recommendation before generating | M7 |
+| Account management | M7 |
+| Reading tool, progress, bookshelf | M8 |
+| Continue story on demand | M8 |
+| Concurrent users not blocked | M7–M8 (basic), M11 (load test) |
+| Story Bible & Continuity Guard | M1 (experiment), M9 |
+| Mid-story modification / one-line direction | M10 |
+| Rating, export | M10 |
+| Infra: server/AWS, Docker image, monitoring, environments, CI/CD | M4 (baseline), M11 (prod) |
+| Development: agentic tooling, skills, test sets | M4 (setup), M6–M10 (evals), M11 |

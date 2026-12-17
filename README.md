@@ -65,7 +65,7 @@ A web app that lets users cook their own serial story. The user gives three simp
 
 ## How
 
-Detail per item in [docs/approach.md](docs/approach.md); defaults are confirmed by the PoC (M0) and locked in the design (M2).
+Detail per item in [docs/approach.md](docs/approach.md); defaults are confirmed by the PoC (M1) and locked in the design (M3).
 
 **Shared base**
 - Modular monolith: FastAPI backend, Vue 3 frontend, PostgreSQL (+ `pgvector`), one background worker. No microservices.
@@ -101,18 +101,18 @@ Numeric targets are proposed defaults, confirmed or corrected by the PoC.
 
 | # | Milestone | Goal | Exit criteria (summary) |
 |---|-----------|------|-------------------------|
-| M0 | **PoC** | Prove with throwaway scripts that a simple plot dataset can be built from input stories, and that plot matching and 10 consistent chapters work well enough | PoC report; sample stories turned into plot entries that pass human review; top-5 match ≥ 80%; ≥ 80% of continuity traps avoided; cost/time per chapter known; go / adjust / stop call |
-| M1 | **Test design & workflow rules** | Agree how business behavior and infrastructure are tested and how a change goes idea → prod | Standard approved: every feature has acceptance criteria + test layers; every environment has a promotion gate; every rule has an enforcement point |
-| M2 | **Design** | Turn PoC evidence into the design later milestones follow | Design doc with no open questions; final targets and cost budget; tickets for M5–M10; design approved |
-| M3 | **Infra, CI, environments** | A delivery pipeline all features use, proven by a walking skeleton | Merge to `main` auto-deploys to staging with rollback on a failed release; one command runs the stack locally from a clean clone; CI fails on broken test/lint; no secrets in repo/logs |
-| M4 | **Plot dataset curation** | Build the 1000-plot dataset in the normalized template format, with known quality and tradition mix | All plots complete and validated; tradition mix matches the agreed weights; human spot-check passed; duplicates removed; sources and licensing recorded |
-| M5 | **Plot bank** (feature 1) | The curated dataset loaded into the system, searchable by description, with add/delete management | Labeled-query eval on the full bank, top-5 hit ≥ 80%; adding/deleting a plot changes results without redeploy |
-| M6 | **Guided Story Builder** (feature 2) | Setting/Characters/Vibe → 2–3 spoiler-free pitches → confirmed story; accounts | Pitches distinct and spoiler-free in ≥ 90% of 20 inputs; two simultaneous users both served; unauthenticated access rejected |
-| M7 | **Reader & chapter generation** (feature 3) | Read a story and generate the next chapter on demand | Length within ±10% in ≥ 90% of runs; no hung/stuck generations; progress and bookshelf survive reload; cost within budget |
-| M8 | **Story Bible & Continuity Guard** (feature 4) | Long stories stay consistent | ≥ 80% of scripted continuity traps caught/avoided over 10+ chapters; Bible matches manual read on 3 stories; cost within budget |
-| M9 | **Steering, rating, export** (feature 5) | User can guide, revise and export the story | Direction honored in ≥ 80% of runs with no continuity regression; revision updates Bible; export has all chapters in order |
-| M10 | **Hardening & iteration** | Improve from real run data, then release to prod | All M5–M9 targets met on staging; 10 concurrent users, none blocked, error rate < 5%; dataset version and region mix documented; lessons-learned write-up |
+| M1 | **PoC** | Prove with throwaway scripts that a simple plot dataset can be built from input stories, and that plot matching and 10 consistent chapters work well enough | PoC report; sample stories turned into plot entries that pass human review; top-5 match ≥ 80%; ≥ 80% of continuity traps avoided; cost/time per chapter known; go / adjust / stop call |
+| M2 | **Test design & workflow rules** | Agree how business behavior and infrastructure are tested and how a change goes idea → prod | Standard approved: every feature has acceptance criteria + test layers; every environment has a promotion gate; every rule has an enforcement point |
+| M3 | **Design** | Turn PoC evidence into the design later milestones follow | Design doc with no open questions; final targets and cost budget; tickets for M6–M11; design approved |
+| M4 | **Infra, CI, environments** | A delivery pipeline all features use, proven by a walking skeleton | Merge to `main` auto-deploys to staging with rollback on a failed release; one command runs the stack locally from a clean clone; CI fails on broken test/lint; no secrets in repo/logs |
+| M5 | **Plot dataset curation** | Build the 1000-plot dataset in the normalized template format, with known quality and tradition mix | All plots complete and validated; tradition mix matches the agreed weights; human spot-check passed; duplicates removed; sources and licensing recorded |
+| M6 | **Plot bank** (feature 1) | The curated dataset loaded into the system, searchable by description, with add/delete management | Labeled-query eval on the full bank, top-5 hit ≥ 80%; adding/deleting a plot changes results without redeploy |
+| M7 | **Guided Story Builder** (feature 2) | Setting/Characters/Vibe → 2–3 spoiler-free pitches → confirmed story; accounts | Pitches distinct and spoiler-free in ≥ 90% of 20 inputs; two simultaneous users both served; unauthenticated access rejected |
+| M8 | **Reader & chapter generation** (feature 3) | Read a story and generate the next chapter on demand | Length within ±10% in ≥ 90% of runs; no hung/stuck generations; progress and bookshelf survive reload; cost within budget |
+| M9 | **Story Bible & Continuity Guard** (feature 4) | Long stories stay consistent | ≥ 80% of scripted continuity traps caught/avoided over 10+ chapters; Bible matches manual read on 3 stories; cost within budget |
+| M10 | **Steering, rating, export** (feature 5) | User can guide, revise and export the story | Direction honored in ≥ 80% of runs with no continuity regression; revision updates Bible; export has all chapters in order |
+| M11 | **Hardening & iteration** | Improve from real run data, then release to prod | All M6–M10 targets met on staging; 10 concurrent users, none blocked, error rate < 5%; dataset version and region mix documented; lessons-learned write-up |
 
 ## Status
 Why / What / How / Milestones written; details in
-[docs/approach.md](docs/approach.md) and [docs/milestones.md](docs/milestones.md). Next step: M0 (PoC).
+[docs/approach.md](docs/approach.md) and [docs/milestones.md](docs/milestones.md). Next step: M1 (PoC).
