@@ -63,6 +63,29 @@ A web app that lets users cook their own serial story. The user gives three simp
 
 **Out of scope**: billing/complex permissions, multi-language UI, a separate mobile app, social features (share/comment/follow).
 
+## How
+
+Detail per item in [docs/approach.md](docs/approach.md); defaults are confirmed by the PoC (M0) and locked in the design (M2).
+
+**Shared base**
+- Modular monolith: FastAPI backend, Vue 3 frontend, PostgreSQL (+ `pgvector`), one background worker. No microservices.
+- Every LLM call is a background job: the API returns a job id, the UI polls status, so users are never blocked.
+- The LLM sits behind an adapter with a fake implementation: CI is free and repeatable, real-model evals run on demand.
+- Plots, Story Bible, pitches and plans are schema-checked JSON; only chapter text is free prose. Prompts are versioned files.
+
+**How each capability is solved**
+
+| What | How |
+|------|-----|
+| Plot Engine | Fixed template (tags to find, structure to write from); versioned dataset files are the source of truth, loaded into the database. |
+| Guided Story Builder | Form → hybrid plot matching (filters → retrieval → LLM rerank) → blurbs written by the LLM, spoiler- and distinctness-checked by code. |
+| Chapter generation | Bounded `plan → write → check → revise` job; context rebuilt from the database each time; one running job per story. |
+| Story Bible & Guard | Per-chapter JSON diff merged into a versioned Bible, injected within a fixed token budget; a separate check call forces revision on contradictions. |
+| Steering, rating, export | Direction feeds the plan step; revision re-runs Bible extraction; ratings store plot/prompt/model version; export built on request. |
+| Reader, accounts, plot admin | Plain CRUD over Postgres; Argon2 + cookie sessions with one shared user filter; admin flag for plot management. |
+| Plot dataset curation | Repeatable scripts: select → LLM normalize → AI + human review → de-duplicate → validate → version, with source recorded per plot. |
+| Infra & development | One Docker image, local/staging/prod by env vars, IaC, CI/CD with rollback, monitoring; ADLC loop with evals first, fake LLM in CI. |
+
 ## Milestones
 
 Order: **PoC → Test & workflow standards → Design → Infra/CI/environments → plot dataset curation → features one by one → hardening.** 
@@ -91,5 +114,5 @@ Numeric targets are proposed defaults, confirmed or corrected by the PoC.
 | M10 | **Hardening & iteration** | Improve from real run data, then release to prod | All M5–M9 targets met on staging; 10 concurrent users, none blocked, error rate < 5%; dataset version and region mix documented; lessons-learned write-up |
 
 ## Status
-Why / What / Milestones written; details in
-[docs/milestones.md](docs/milestones.md). Next step: M0 (PoC).
+Why / What / How / Milestones written; details in
+[docs/approach.md](docs/approach.md) and [docs/milestones.md](docs/milestones.md). Next step: M0 (PoC).
